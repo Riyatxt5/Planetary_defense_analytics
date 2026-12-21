@@ -1,9 +1,12 @@
+
 import streamlit as st
 import pandas as pd
 import pickle
+import joblib
 import shap
 import matplotlib.pyplot as plt
 import numpy as np
+from pathlib import Path
 
 
 # --------------------------------------------------
@@ -16,6 +19,9 @@ st.set_page_config(
     layout="wide"
 )
 
+# Get the directory where app.py is located
+BASE_DIR = Path(__file__).resolve().parent
+
 
 # --------------------------------------------------
 # 2. LOAD MODELS AND FEATURE FILES
@@ -24,19 +30,25 @@ st.set_page_config(
 @st.cache_resource
 def load_models():
 
-    with open("random_forest.pkl", "rb") as file:
-        regression_model = pickle.load(file)
+    # Regression model - compressed Joblib file
+    regression_model = joblib.load(
+        BASE_DIR / "random_forest.joblib"
+    )
 
-    with open("pha_random_forest.pkl", "rb") as file:
+    # Classification model
+    with open(BASE_DIR / "pha_random_forest.pkl", "rb") as file:
         classification_model = pickle.load(file)
 
-    with open("regression_features.pkl", "rb") as file:
+    # Regression features
+    with open(BASE_DIR / "regression_features.pkl", "rb") as file:
         regression_features = pickle.load(file)
 
-    with open("classification_features.pkl", "rb") as file:
+    # Classification features
+    with open(BASE_DIR / "classification_features.pkl", "rb") as file:
         classification_features = pickle.load(file)
 
-    with open("classification_dummy_features.pkl", "rb") as file:
+    # Classification dummy features
+    with open(BASE_DIR / "classification_dummy_features.pkl", "rb") as file:
         classification_dummy_features = pickle.load(file)
 
     return (
@@ -60,7 +72,12 @@ try:
 
 except FileNotFoundError as e:
 
-    st.error(f"Required file not found: {e.filename}")
+    st.error(f"Required model or feature file not found: {e.filename}")
+    st.stop()
+
+except Exception as e:
+
+    st.error(f"Error loading regression/classification files: {e}")
     st.stop()
 
 
@@ -71,13 +88,13 @@ except FileNotFoundError as e:
 @st.cache_resource
 def load_clustering_model():
 
-    with open("kmeans_model.pkl", "rb") as file:
+    with open(BASE_DIR / "kmeans_model.pkl", "rb") as file:
         clustering_model = pickle.load(file)
 
-    with open("kmeans_scaler.pkl", "rb") as file:
+    with open(BASE_DIR / "kmeans_scaler.pkl", "rb") as file:
         clustering_scaler = pickle.load(file)
 
-    with open("clustering_features.pkl", "rb") as file:
+    with open(BASE_DIR / "clustering_features.pkl", "rb") as file:
         clustering_features = pickle.load(file)
 
     return (
@@ -98,6 +115,11 @@ try:
 except FileNotFoundError as e:
 
     st.error(f"Clustering file not found: {e.filename}")
+    st.stop()
+
+except Exception as e:
+
+    st.error(f"Error loading clustering files: {e}")
     st.stop()
 
 
