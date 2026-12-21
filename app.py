@@ -19,7 +19,6 @@ st.set_page_config(
     layout="wide"
 )
 
-# Get the directory where app.py is located
 BASE_DIR = Path(__file__).resolve().parent
 
 
@@ -30,7 +29,7 @@ BASE_DIR = Path(__file__).resolve().parent
 @st.cache_resource
 def load_models():
 
-    # Regression model - compressed Joblib file
+    # Regression model: compressed Joblib file
     regression_model = joblib.load(
         BASE_DIR / "random_forest.joblib"
     )
@@ -72,7 +71,7 @@ try:
 
 except FileNotFoundError as e:
 
-    st.error(f"Required model or feature file not found: {e.filename}")
+    st.error(f"Required file not found: {e.filename}")
     st.stop()
 
 except Exception as e:
