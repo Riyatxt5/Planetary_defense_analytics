@@ -67,7 +67,7 @@ The application allows users to:
 - Identify the cluster to which an asteroid belongs.
 - Explore model predictions and SHAP-based explanations.
 
-**Live Application:** [Add your Streamlit App Link Here]
+**Live Application:** [(https://planetarydefenseanalytics-yjknhtdz2ev2gw5ejd58wm.streamlit.app/)]
 
 ## Technologies Used
 
